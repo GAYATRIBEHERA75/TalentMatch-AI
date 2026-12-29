@@ -4,7 +4,7 @@ from src.resume_parser.resume_pipeline import process_resume
 
 def test_resume_pipeline():
 
-    pdf_path = "data/sample/sample_resume.pdf"
+    pdf_path = "data/sample/sample_resume_2_strong_ai_ml.pdf"
 
     result = process_resume(pdf_path)
 

@@ -1,5 +1,5 @@
-
 import streamlit as st
+import pandas as pd
 import tempfile
 import os
 
@@ -201,23 +201,54 @@ if st.session_state.get("ranked_results"):
     width="stretch",
     hide_index=True
 )
+    st.subheader("📊 Candidate Score Comparison")
+
+    chart_data = pd.DataFrame(ranking_table)
+
+    st.bar_chart(
+        chart_data,
+        x="Candidate",
+        y="Hybrid Score (%)"
+)
+    # DOWNLOAD RANKING RESULTS
+    
+
+    csv_data = pd.DataFrame(ranking_table).to_csv(index=False)
+
+    st.download_button(
+        label="📥 Download Candidate Ranking (CSV)",
+        data=csv_data,
+        file_name="candidate_ranking.csv",
+    mime="text/csv"
+)
 
     # Top candidate
+    
     top_candidate = ranked_results[0]
 
-    st.subheader("🏆 Highest Matching Candidate")
+    st.subheader("🏆 Top Matching Candidate")
 
-    col1, col2 = st.columns(2)
+    col1, col2, col3 = st.columns(3)
 
-    col1.metric(
-        "Candidate",
-        top_candidate["name"]
+    with col1:
+        st.metric(
+            "🥇 Top Candidate",
+            top_candidate["name"]
     )
 
-    col2.metric(
-        "Hybrid Score",
+    with col2:
+        st.metric(
+        "⭐ Overall Match",
         f'{top_candidate["hybrid_score"]}%'
     )
+
+    with col3:
+        st.metric(
+        "🎯 Required Skills Matched",
+        f'{len(top_candidate["matched_skills"])}/'
+        f'{len(st.session_state["required_skills"])}'
+    )
+
 
     # Individual candidate details
     st.divider()
